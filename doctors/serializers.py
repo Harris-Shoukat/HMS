@@ -11,6 +11,14 @@ class DepartmentDoctorCountSerializer(serializers.ModelSerializer):
         fields = ("department_id", "name", "doctor_count")
 
 
+class DepartmentSurgeryCountSerializer(serializers.ModelSerializer):
+    surgery_count = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Department
+        fields = ("department_id", "name", "surgery_count")
+
+
 class HeadDoctorSerializer(serializers.ModelSerializer):
     class Meta:
         model = Doctor

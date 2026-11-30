@@ -1,6 +1,10 @@
 from django.urls import path
 
-from .views import DepartmentDoctorCountListView, DepartmentHeadDoctorListView
+from .views import (
+    DepartmentDoctorCountListView,
+    DepartmentHeadDoctorListView,
+    DepartmentSurgeryCountListView,
+)
 
 app_name = "doctors"
 
@@ -14,5 +18,10 @@ urlpatterns = [
         "department-counts/",
         DepartmentDoctorCountListView.as_view(),
         name="department-counts",
+    ),
+    path(
+        "department-surgery-counts/",
+        DepartmentSurgeryCountListView.as_view(),
+        name="department-surgery-counts",
     ),
 ]
