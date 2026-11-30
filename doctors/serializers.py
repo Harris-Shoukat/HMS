@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Department
+from .models import Department, Doctor
 
 
 class DepartmentDoctorCountSerializer(serializers.ModelSerializer):
@@ -9,3 +9,17 @@ class DepartmentDoctorCountSerializer(serializers.ModelSerializer):
     class Meta:
         model = Department
         fields = ("department_id", "name", "doctor_count")
+
+
+class HeadDoctorSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Doctor
+        fields = ("doctor_id", "name", "specialization", "phone", "email")
+
+
+class DepartmentHeadDoctorSerializer(serializers.ModelSerializer):
+    head_doctor = HeadDoctorSerializer(read_only=True)
+
+    class Meta:
+        model = Department
+        fields = ("department_id", "name", "head_doctor")
