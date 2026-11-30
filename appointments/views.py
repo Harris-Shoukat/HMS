@@ -12,13 +12,13 @@ class UpcomingAppointmentListView(generics.ListAPIView):
 
     def get_queryset(self):
         now = timezone.now()
-        next_seven_days = now + timedelta(days=7)
+        next_thirty_days = now + timedelta(days=30)
         return (
             Appointment.objects.select_related("patient", "doctor")
             .filter(
                 status=Appointment.Status.SCHEDULED,
                 appointment_date__gte=now,
-                appointment_date__lte=next_seven_days,
+                appointment_date__lte=next_thirty_days,
             )
             .order_by("appointment_date")
         )
