@@ -22,3 +22,14 @@ class UpcomingAppointmentListView(generics.ListAPIView):
             )
             .order_by("appointment_date")
         )
+
+
+class DermatologyAppointmentListView(generics.ListAPIView):
+    serializer_class = AppointmentSerializer
+
+    def get_queryset(self):
+        return (
+            Appointment.objects.select_related("patient", "doctor")
+            .filter(doctor__specialization="Dermatology")
+            .order_by("appointment_date")
+        )
