@@ -20,6 +20,30 @@ class PatientsWithAppointmentsWithoutSurgeryView(APIView):
         return Response(list(patients))
 
 
+class PatientsWithAppointmentPrescriptionAndSurgeryView(APIView):
+    def get(self, request):
+        appointment_patient_ids = Patient.objects.filter(
+            appointments__isnull=False
+        ).values_list("patient_id", flat=True)
+        prescription_patient_ids = Patient.objects.filter(
+            prescriptions__isnull=False
+        ).values_list("patient_id", flat=True)
+        surgery_patient_ids = Patient.objects.filter(
+            surgeries__isnull=False
+        ).values_list("patient_id", flat=True)
+
+        patient_ids = appointment_patient_ids.intersection(
+            prescription_patient_ids,
+            surgery_patient_ids,
+        )
+        patients = (
+            Patient.objects.filter(patient_id__in=patient_ids)
+            .order_by("patient_id")
+            .values("patient_id", "name", "dob", "gender", "address", "phone", "email")
+        )
+        return Response(list(patients))
+
+
 class YoungestAndOldestPatientView(APIView):
     def get(self, request):
         extremes = Patient.objects.aggregate(
