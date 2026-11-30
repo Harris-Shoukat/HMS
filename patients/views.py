@@ -5,6 +5,21 @@ from rest_framework.views import APIView
 from .models import Patient
 
 
+class PatientsWithAppointmentsWithoutSurgeryView(APIView):
+    def get(self, request):
+        appointment_patients = Patient.objects.filter(
+            appointments__isnull=False
+        ).values("patient_id", "name", "dob", "gender", "address", "phone", "email")
+        surgery_patients = Patient.objects.filter(
+            surgeries__isnull=False
+        ).values("patient_id", "name", "dob", "gender", "address", "phone", "email")
+
+        patients = appointment_patients.difference(surgery_patients).order_by(
+            "patient_id"
+        )
+        return Response(list(patients))
+
+
 class YoungestAndOldestPatientView(APIView):
     def get(self, request):
         extremes = Patient.objects.aggregate(
